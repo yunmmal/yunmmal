@@ -4,13 +4,12 @@
 
 ---
 
-## 🚀 核心开源代表作（6 大零依赖自研引擎）
+## 🚀 核心开源代表作（5 大零依赖自研硬核引擎）
 
-### 1. 后端中间件与分布式基础设施
+### 1. 后端中间件、分布式存储与网关
 | 项目 | 技术栈 | 核心实现与实测数据 |
 | :--- | :---: | :--- |
-| [**LogiKV**](https://github.com/yunmmal/LogiKV) | `Java 21` | **LSM-Tree 持久化 KV 存储引擎 + Redis RESP2 服务端**：手写 SkipList MemTable、WAL 崩溃恢复、分层 SSTable + 布隆过滤器 + 后台 Compaction；支持 `redis-cli` 直连，19 项自动化测试通过。 |
-| [**NanoGate**](https://github.com/yunmmal/NanoGate) | `Java 21` | **高并发 HTTP 反向代理与 API 网关**：Virtual Threads 虚拟线程、Nginx 同款平滑加权轮询（SWRR）/ 最少连接 / IP-Hash、令牌桶限流、三态熔断器、主动健康检查、配置热更新与实时 Web 监控面板；**实测 3,279 req/s，P50 3.86 ms**（14 项测试全过）。 |
+| [**NanoGate v2.0**](https://github.com/yunmmal/NanoGate) | `Java 21` | **高并发 HTTP 反向代理网关 × 内置 LogiKV LSM-Tree 存储引擎 & Redis RESP2 服务端**（单包 89 KB，38 项自动化测试全过）：Virtual Threads、Nginx 平滑加权轮询 / 最少连接 / IP-Hash、令牌桶限流、三态熔断器、配置热更新、实时监控大盘；深度融合手写 SkipList + CRC32 WAL + SSTable + 布隆过滤器 + K-Way Compaction 做**持久化 HTTP 响应缓存**（重启 WAL 续命命中），同时暴露 6379 Redis RESP2 共享端口。**实测 HTTP 代理 3,758 req/s（P50 3.48 ms），LSM 布隆过滤读 851,836 ops/s（跳过率 99.80%）**。 |
 
 ### 2. 开发工具、搜索引擎与底层算法
 | 项目 | 技术栈 | 核心实现与实测数据 |
